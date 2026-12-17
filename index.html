@@ -289,6 +289,15 @@ body.dk .dots a{background:#7a737c}body.dk .dots a.on{background:var(--papel)}
 .steps .n{width:44px;height:44px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font-weight:700;font-size:20px}
 .steps .card.y{background:var(--hoy)}
 .col{display:flex;flex-direction:column;gap:16px;align-items:center}
+.alta{width:min(1200px,100%);background:var(--carta);border:5px solid var(--tinta);border-radius:18px;box-shadow:8px 8px 0 var(--tinta2);padding:clamp(16px,2.4vh,26px) clamp(18px,2vw,30px);display:flex;flex-direction:column;gap:12px}
+.alta label{font-size:clamp(17px,1.4vw,21px)}
+.alta .fila{display:flex;gap:12px;flex-wrap:wrap}
+.alta input{flex:1 1 260px;min-height:52px;font:500 19px "IBM Plex Sans",sans-serif;color:var(--tinta2);background:var(--hoja);border:4px solid var(--tinta);border-radius:12px;padding:8px 14px;outline:none}
+.alta input:focus{border-color:var(--azul)}
+.alta input.mal{border-color:var(--ko)}
+.alta button{min-height:52px;font-size:18px;padding:8px 24px}
+.alta.hecho{background:var(--ok)}
+.alta.hecho .note{color:var(--tinta2);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -511,11 +520,17 @@ titulo:</span> Finales del club
 
 <section class="s" id="prebeta" data-c="Cierre">
  <div class="hd"><h2>Entra en la pre-beta</h2></div>
- <div class="stage"><div class="steps">
+ <div class="stage" style="flex-direction:column;gap:clamp(18px,3.5vh,36px)"><div class="steps">
   <div class="card"><span class="n">1</span><h3>Entra con Lichess</h3><p>Creas la cuenta y conectas tus partidas a la vez. O con correo y código de invitación.</p></div>
   <div class="card"><span class="n">2</span><h3>Mete tu material</h3><p>Tus repertorios, tus bases y tus libros. Cada cosa, a su palo.</p></div>
   <div class="card y"><span class="n">3</span><h3>Hoy te reparte la mano</h3><p>Cada día, las cartas que tocan para el tiempo que tienes.</p></div>
- </div></div>
+ </div>
+ <form class="alta" id="alta" novalidate>
+  <label for="mail"><b>Te avisamos cuando abra.</b> Deja tu correo y te mandamos tu código de invitación.</label>
+  <div class="fila"><input id="mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required><button class="ink" type="submit">Quiero entrar</button></div>
+  <p class="note" id="altaMsg" aria-live="polite">Solo lo usamos para la pre-beta. Nada de spam.</p>
+ </form>
+ </div>
 </section>
 
 </main>
@@ -852,6 +867,19 @@ $('rRoll').onclick=roll;roll();
 /* club */
 $('give').onclick=()=>{$('grp').querySelectorAll('span').forEach((s,i)=>setTimeout(()=>s.classList.add('got'),i*120));$('give').textContent='Repartido ✓'};
 const cbd=makeBoard($('cb'));cbd.set(new Chess('r2q1rk1/pp1nbppp/2p2n2/3p4/6b1/2NP1NP1/PP2PPBP/R1BQ1RK1 w - - 0 9'));cbd.arrows([['e2','e4','#e3a400']]);
+
+/* alta pre-beta: cada correo se añade a la hoja «ChessCards · Correos pre-beta» (Apps Script de javi@polestarpilates.es) */
+const DESTINO={url:'https://script.google.com/macros/s/AKfycbxOKpscryAqwtPlBXrOKfAhBoubrKPRNu9rLAhUyTh6LeC4YjhhJ5pJ_nDEQD_eB6kEyw/exec',campo:'email'};
+$('alta').addEventListener('submit',async e=>{
+ e.preventDefault();const i=$('mail'),m=$('altaMsg'),v=i.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){i.classList.add('mal');m.textContent='Ese correo no parece bien escrito.';i.focus();return}
+ i.classList.remove('mal');const b=e.target.querySelector('button');b.disabled=true;m.textContent='Enviando…';
+ try{if(DESTINO){const fd=new URLSearchParams();fd.append(DESTINO.campo,v);fd.append('origen',location.hostname.includes('github')?'enlace público':'demo');await fetch(DESTINO.url,{method:'POST',mode:'no-cors',body:fd})}
+  e.target.classList.add('hecho');m.textContent=`¡Apuntado! Te escribiremos a ${v}.`;i.value='';
+ }catch(err){m.textContent='No se ha podido enviar. Prueba otra vez.'}
+ b.disabled=false;
+});
+$('mail').addEventListener('input',()=>{$('mail').classList.remove('mal');$('alta').classList.remove('hecho')});
 
 /* voto */
 const V={P:0,S:0};const dv=()=>{$('nP').textContent=V.P;$('nS').textContent=V.S;$('vP').classList.toggle('on',V.P>V.S);$('vS').classList.toggle('on',V.S>V.P)};
