@@ -513,55 +513,47 @@ body.grabbing,body.grabbing *{cursor:grabbing!important}
 .srs-toggle button{border:2px solid var(--tinta);background:var(--carta);border-radius:11px;padding:10px 8px;font-size:14px;font-weight:700;color:var(--tinta2)}
 .srs-toggle button.on{background:var(--tinta2);color:var(--papel)}
 
-/* ==================== ESCENA 6 · TE ACOMPAÑA (TABLERO 3D + IPAD NOTAS Y JUGADAS) ==================== */
-.end-stage{position:absolute;left:0;right:0;top:172px;bottom:64px;display:grid;grid-template-columns:720px 1fr;gap:40px;align-items:center}
-.board3d-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;position:relative}
-.b3d-scene{width:700px;height:560px;perspective:1180px;-webkit-perspective:1180px;display:flex;align-items:center;justify-content:center}
-.b3d-slab{position:relative;width:568px;height:568px;padding:26px;border-radius:18px;background:linear-gradient(145deg,#7A583E,#5A3E2A);border:3px solid #3D281A;transform:rotateX(44deg) rotateZ(-6deg) translateY(-28px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;box-shadow:0 30px 0 #3E291B,0 34px 0 #26180F,0 50px 42px rgba(37,34,39,.32)}
-.b3d-slab::after{content:"BLE · TABLERO CONECTADO";position:absolute;bottom:7px;right:26px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#E6D2B8}
-.board3d{position:relative;display:grid;grid-template-columns:repeat(8,63px);grid-template-rows:repeat(8,63px);width:510px;height:510px;border:3px solid #3B2719;background:#B58863;transform:translateZ(2px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;user-select:none;-webkit-user-select:none;touch-action:none}
-.board3d .sq{width:63px;height:63px;background:#EADBC6;transform:translateZ(1px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+/* ==================== ESCENA 6 · TE ACOMPAÑA (TABLERO 3D REAL + TABLET VERTICAL DE NOTAS) ==================== */
+.end-stage{position:absolute;left:0;right:0;top:164px;bottom:56px;display:grid;grid-template-columns:1fr 500px;gap:48px;align-items:center}
+.board3d-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;position:relative}
+.b3d-scene{width:880px;height:600px;perspective:1260px;-webkit-perspective:1260px;display:flex;align-items:center;justify-content:center}
+.b3d-slab{position:relative;width:620px;height:620px;padding:28px;border-radius:20px;background:linear-gradient(145deg,#7A583E,#5A3E2A);border:3px solid #3D281A;transform:rotateX(46deg) rotateZ(-5deg) translateY(-16px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;box-shadow:0 32px 0 #3E291B,0 36px 0 #26180F,0 56px 46px rgba(37,34,39,.34)}
+.b3d-slab::after{content:"BLE · TABLERO CONECTADO";position:absolute;bottom:8px;right:28px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#E6D2B8}
+.board3d{position:relative;display:grid;grid-template-columns:repeat(8,69px);grid-template-rows:repeat(8,69px);width:558px;height:558px;border:3px solid #3B2719;background:#B58863;transform:translateZ(2px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;user-select:none;-webkit-user-select:none;touch-action:none}
+.board3d .sq{width:69px;height:69px;background:#EADBC6;transform:translateZ(1px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .board3d .sq.d{background:#B58863}
 .board3d .sq.last{background:#F4D484;box-shadow:inset 0 0 0 5px var(--hoy)}
 .board3d .sq.d.last{background:#D19E4B;box-shadow:inset 0 0 0 5px var(--hoy)}
-.board3d .sq img{position:absolute;inset:auto;left:3px;top:-14px;width:57px;height:68px;transform:rotateX(-38deg) translateZ(12px);transform-origin:50% 82%;filter:drop-shadow(0 12px 6px rgba(24,16,10,.45));transition:transform .2s}
+.board3d .sq img{position:absolute;inset:auto;left:0;top:-32px;width:69px;height:91px;transform:rotateX(-44deg) translateZ(14px);transform-origin:50% 88%;filter:drop-shadow(0 10px 6px rgba(20,12,6,.36));transition:transform .2s}
 .board3d .sq .cr,.board3d .sq .cf{color:#5A3E2A;font-size:11px}
 .board3d .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .b3d-cap{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700;color:var(--tinta)}
 .b3d-cap i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(75,194,146,.22)}
 .b3d-cap span{font-size:16px;font-weight:600;color:var(--grafito)}
-/* iPad horizontal: notas y jugadas claramente diferenciadas */
-.study-ipad{width:100%;height:632px;background:#1F1D21;border-radius:34px;padding:18px 20px 18px 26px;position:relative;box-shadow:14px 14px 0 rgba(37,34,39,.16);display:flex}
-.study-ipad::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#4a454d}
-.study-ipad .screen{width:100%;height:100%;border-radius:18px;background:var(--hoja);overflow:hidden;display:flex;flex-direction:column}
-.st-top{padding:15px 22px;background:var(--carta);border-bottom:1.5px solid rgba(88,82,90,.14);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
-.st-top-l{display:flex;align-items:center;gap:12px}
+/* tablet vertical solo con notas progresivas conforme avanzan las jugadas */
+.study-tablet{width:486px;height:676px;margin:0 auto;background:#1F1D21;border-radius:38px;padding:24px 16px 16px;position:relative;box-shadow:14px 14px 0 rgba(37,34,39,.16);display:flex}
+.study-tablet::before{content:"";position:absolute;top:10px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#4a454d}
+.study-tablet .screen{width:100%;height:100%;border-radius:22px;background:var(--hoja);overflow:hidden;display:flex;flex-direction:column}
+.st-top{padding:16px 20px;background:var(--carta);border-bottom:1.5px solid rgba(88,82,90,.14);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.st-top-l{display:flex;align-items:center;gap:11px}
 .st-top-ico{width:38px;height:38px;border-radius:10px;background:var(--tinta);color:var(--papel);display:grid;place-items:center;flex:none}
 .st-top-ico .g{width:21px;height:21px;color:var(--papel);--hole:var(--tinta)}
-.st-top h3{margin:0;font-size:21px;line-height:1.1;color:var(--tinta2)}
-.st-top-l>div span{display:block;font-size:13px;font-weight:600;color:var(--grafito);margin-top:2px}
-.st-split{flex:1;min-height:0;display:grid;grid-template-columns:1.08fr .92fr}
-.st-notes-col{background:var(--carta);padding:22px 24px;border-right:1.5px solid rgba(88,82,90,.14);display:flex;flex-direction:column;gap:16px;min-height:0}
-.st-col-kicker{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grafito)}
-.st-col-kicker b{color:#8E5900;background:#FFF4DC;padding:3px 9px;border-radius:99px;letter-spacing:.04em;font-size:12px}
-.st-note-card{border-left:5px solid var(--hoy);padding:4px 0 4px 18px;display:flex;flex-direction:column;gap:10px}
-.st-note-hd{font-size:15px;font-weight:700;color:#935E00}
-.st-note-txt{margin:0;font-size:23px;line-height:1.42;font-weight:500;color:var(--tinta2)}
-.st-plan-box{margin-top:auto;background:var(--hoja);border:1.5px solid rgba(88,82,90,.16);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:4px}
-.st-plan-box span{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--grafito)}
-.st-plan-box p{margin:0;font-size:15.5px;line-height:1.38;font-weight:600;color:var(--tinta)}
-.st-moves-col{background:#F1EFE6;padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px;min-height:0}
-.st-moves{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
-.st-mv{border:1.5px solid rgba(88,82,90,.18);background:var(--carta);border-radius:10px;padding:9px 12px;font-size:16.5px;font-weight:700;color:var(--tinta2);text-align:left;display:flex;align-items:center;justify-content:space-between;transition:background .18s,border-color .18s}
-.st-mv:hover{border-color:var(--tinta)}
-.st-mv.cur{background:var(--hoy);border-color:var(--tinta2);color:var(--tinta2);box-shadow:3px 3px 0 var(--tinta2)}
-.st-mv.past{background:#E8E4D8;color:var(--tinta)}
-.st-mv small{font-size:12px;font-weight:600;color:var(--grafito)}
-.st-mv.cur small{color:var(--tinta2)}
-.st-ctrls{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:12px;border-top:1.5px solid rgba(88,82,90,.14)}
+.st-top h3{margin:0;font-size:19px;line-height:1.12;color:var(--tinta2)}
+.st-top-l>div span{display:block;font-size:12.5px;font-weight:600;color:var(--grafito);margin-top:2px}
+.st-feed-head{padding:12px 20px 4px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grafito);flex:none}
+.st-feed-head b{color:#8E5900;background:#FFF4DC;padding:3px 9px;border-radius:99px;letter-spacing:.04em}
+.st-feed{flex:1;min-height:0;padding:8px 18px 14px;display:flex;flex-direction:column;gap:11px;justify-content:flex-start;overflow:hidden}
+.st-entry{background:var(--carta);border:1.5px solid rgba(88,82,90,.14);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:5px;transition:opacity .25s,transform .25s}
+.st-entry.old{opacity:.52;background:#F3F1E8}
+.st-entry.now{border:2px solid var(--hoy);border-left:6px solid var(--hoy);background:#FFFDF7;box-shadow:0 4px 14px rgba(37,34,39,.07);padding:16px 18px}
+.st-entry-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--tinta)}
+.st-entry.now .st-entry-hd{color:#935E00;font-size:14.5px}
+.st-entry p{margin:0;font-size:16.5px;line-height:1.38;color:var(--grafito)}
+.st-entry.now p{font-size:20px;line-height:1.4;font-weight:500;color:var(--tinta2)}
+.st-ctrls{padding:12px 16px;background:var(--carta);border-top:1.5px solid rgba(88,82,90,.14);display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none}
 .st-ctrls-g{display:flex;gap:6px}
-.st-ctrls .btn.sm{min-height:38px;padding:0 11px;font-size:14.5px}
-.sync-bar{position:absolute;left:0;right:0;bottom:2px;display:flex;align-items:center;justify-content:space-between}
+.st-ctrls .btn.sm{min-height:40px;padding:0 12px;font-size:15px}
+.sync-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between}
 .sync-bar .note{font-size:21px;color:var(--grafito);font-weight:500}
 
 /* ==================== ESCENA 7 · SHOWDOWN (ANIME BATTLE ELEGANTE) ==================== */
@@ -1270,13 +1262,13 @@ body.grabbing,body.grabbing *{cursor:grabbing!important}
   </div>
  </section>
 
- <!-- ==================== ESCENA 6 · TE ACOMPAÑA (ESTUDIO DE FINAL EN 3D + IPAD) ==================== -->
+ <!-- ==================== ESCENA 6 · TE ACOMPAÑA (ESTUDIO DE FINAL EN 3D + TABLET VERTICAL) ==================== -->
  <section class="esc" id="acompana" data-titulo="6 · Te acompaña">
   <div class="safe">
    <div class="hd-top">
-    <div class="kicker">Estudio de finales · Tablero físico + iPad</div>
-    <h1 style="font-size:52px">Estudias en madera. El iPad separa tus notas y tus jugadas.</h1>
-    <p>Pulsa cualquier jugada en el iPad o mueve en el tablero: las piezas se desplazan en sincronía.</p>
+    <div class="kicker">Estudio de finales · Tablero físico + tablet</div>
+    <h1 style="font-size:52px">Mueves en madera. La tablet despliega tus notas al ritmo de la partida.</h1>
+    <p>Cada jugada en el tablero abre su explicación en tiempo real, sin distracciones.</p>
    </div>
 
    <div class="end-stage">
@@ -1286,51 +1278,36 @@ body.grabbing,body.grabbing *{cursor:grabbing!important}
        <div class="board3d" id="aBoard3d"></div>
       </div>
      </div>
-     <div class="b3d-cap"><i></i>Tablero electrónico en madera<span>Mueve una pieza o navega en el iPad</span></div>
+     <div class="b3d-cap"><i></i>Tablero electrónico en madera<span>Mueve una pieza o avanza el estudio</span></div>
     </div>
 
-    <div class="study-ipad">
+    <div class="study-tablet">
      <div class="screen">
       <div class="st-top">
        <div class="st-top-l">
         <span class="st-top-ico"><svg class="g"><use href="#finales"/></svg></span>
-        <div><h3>Final 1 · Posición de Lucena</h3><span>100 finales que hay que saber · De la Villa</span></div>
+        <div><h3>Posición de Lucena</h3><span>100 finales · De la Villa</span></div>
        </div>
-       <span class="src-chip ok"><i class="cc-led"></i><span>Tablero BLE</span><b>En vivo</b></span>
+       <span class="src-chip ok"><i class="cc-led"></i><span>BLE</span><b>En vivo</b></span>
       </div>
 
-      <div class="st-split">
-       <div class="st-notes-col">
-        <div class="st-col-kicker"><span>Notas del estudio</span><b id="aNoteStep">Inicio · 0 / 13</b></div>
-        <div class="st-note-card">
-         <div class="st-note-hd" id="aNoteTag">Posición inicial · Meta: ganan blancas</div>
-         <p class="st-note-txt" id="aNoteTxt">Torre y peón en séptima: el rey blanco está atrapado delante de su peón. Hace falta tender el puente.</p>
-        </div>
-        <div class="st-plan-box">
-         <span>Idea clave del método</span>
-         <p>Corta al rey negro, sube tu torre a la cuarta fila y bloquea los jaques con el puente.</p>
-        </div>
-       </div>
+      <div class="st-feed-head"><span>Notas conforme juegas</span><b id="aNoteStep">Inicio · 0 / 13</b></div>
+      <div class="st-feed" id="aNoteFeed"></div>
 
-       <div class="st-moves-col">
-        <div class="st-col-kicker"><span>Jugadas</span><span>Pulsa para saltar</span></div>
-        <div class="st-moves" id="aMoves"></div>
-        <div class="st-ctrls">
-         <div class="st-ctrls-g">
-          <button class="btn sm" id="aReset" aria-label="Al inicio">|◀</button>
-          <button class="btn sm" id="aPrev" aria-label="Jugada anterior">◀</button>
-          <button class="btn sm pri" id="aStep" aria-label="Jugada siguiente">Siguiente ▶</button>
-         </div>
-         <button class="btn sm ink" id="aAuto">▶ Auto</button>
-        </div>
+      <div class="st-ctrls">
+       <div class="st-ctrls-g">
+        <button class="btn sm" id="aReset" aria-label="Al inicio">|◀</button>
+        <button class="btn sm" id="aPrev" aria-label="Jugada anterior">◀</button>
+        <button class="btn sm pri" id="aStep" aria-label="Jugada siguiente">Siguiente ▶</button>
        </div>
+       <button class="btn sm ink" id="aAuto">▶ Auto</button>
       </div>
      </div>
     </div>
    </div>
 
    <div class="sync-bar">
-    <span class="note" id="aInfo">Mismo material en tablero electrónico, iPad y móvil.</span>
+    <span class="note" id="aInfo">Mismo material en tablero electrónico, tablet y móvil.</span>
     <span class="src-chip ok"><i class="cc-led"></i><span>Sincronizado en tus dispositivos</span></span>
    </div>
   </div>
@@ -1694,7 +1671,7 @@ if($('tNext'))$('tNext').onclick=function(){navStep(1)};
 /* ---------- tablero persistente único (cero flashes en todo el deck) ---------- */
 var FILES='abcdefgh';
 function makeBoard(el,opt){
- opt=opt||{};var chess=null,sel=null,marks={},last=[],arrows=[],live=false,flip=false,blind=false,drag=null,cells={},arwEl=null;
+ opt=opt||{};var pDir=opt.pieceDir||'piezas/';var chess=null,sel=null,marks={},last=[],arrows=[],live=false,flip=false,blind=false,drag=null,cells={},arwEl=null;
  function sqs(){var a=[];for(var r=8;r>=1;r--)for(var f=0;f<8;f++)a.push(FILES[f]+r);return flip?a.reverse():a}
  function sqCoord(s){var f=FILES.indexOf(s[0]),r=+s[1];return flip?[7-f,r-1]:[f,8-r]}
  function buildGrid(){
@@ -1750,7 +1727,7 @@ function makeBoard(el,opt){
    var s=FILES[f]+r,p=b[8-r][f],code=p?(p.color+p.type.toUpperCase()):'',cell=cells[s];
    if(code!==cell.code){
     if(cell.img){cell.img.remove();cell.img=null}
-    if(code){var im=document.createElement('img');im.src='piezas/'+code+'.svg';im.alt='';im.draggable=false;cell.el.insertBefore(im,cell.el.firstChild);cell.img=im}
+    if(code){var im=document.createElement('img');im.src=pDir+code+'.svg';im.alt='';im.draggable=false;cell.el.insertBefore(im,cell.el.firstChild);cell.img=im}
     cell.code=code;
    }
   }
@@ -1760,8 +1737,8 @@ function makeBoard(el,opt){
    var dx=((p1[0]-p2[0])*100/0.92).toFixed(2),dy=((p1[1]-p2[1])*100/0.92).toFixed(2);
    var is3d=el.classList.contains('board3d');
    img.style.zIndex='6';
-   var k0=is3d?'translate('+dx+'%,'+dy+'%) rotateX(-40deg) translateZ(20px)':'translate('+dx+'%,'+dy+'%)';
-   var k1=is3d?'translate(0,0) rotateX(-40deg) translateZ(14px)':'translate(0,0)';
+   var k0=is3d?'translate('+dx+'%,'+dy+'%) rotateX(-44deg) translateZ(20px)':'translate('+dx+'%,'+dy+'%)';
+   var k1=is3d?'translate(0,0) rotateX(-44deg) translateZ(14px)':'translate(0,0)';
    var a=img.animate([{transform:k0},{transform:k1}],{duration:anim.ms||210,easing:'cubic-bezier(.22,1,.36,1)'});
    a.onfinish=function(){img.style.zIndex=''};
   }
@@ -1789,7 +1766,7 @@ function makeBoard(el,opt){
   if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>5){
    drag.moved=true;
    if(!blind){
-    var img=document.createElement('img');img.src='piezas/'+drag.piece.color+drag.piece.type.toUpperCase()+'.svg';
+    var img=document.createElement('img');img.src=pDir+drag.piece.color+drag.piece.type.toUpperCase()+'.svg';
     img.className='drag-ghost';img.style.width=(drag.sz*0.92)+'px';img.style.height=(drag.sz*0.92)+'px';
     setGhostPos(img,e.clientX,e.clientY,1.06);document.body.appendChild(img);drag.ghost=img;
    }
@@ -2256,36 +2233,37 @@ var LUCENA_NOTES=[
  ['6… Tb1+ · Último jaque','Último intento de las negras por la columna b.'],
  ['7. Tb4! · El puente','La torre cubre el jaque y corta la columna b: las negras no pueden impedir la coronación.']
 ];
-var aPly=0,aTimer=null;
-var ab3d=makeBoard($('aBoard3d'),{onMove:function(from,to){
+var aPly=0,aTimer=null,aExtra=null;
+var ab3d=makeBoard($('aBoard3d'),{pieceDir:'piezas/3d/',onMove:function(from,to){
  aStopAuto();
  var g=aPosAt(aPly),mv=tryMove(g,from,to);if(!mv)return;
- if(aPly<LUCENA_SEQ.length&&mv.san===LUCENA_SEQ[aPly]){aGoTo(aPly+1,true);return}
+ if(aPly<LUCENA_SEQ.length&&mv.san===LUCENA_SEQ[aPly]){aExtra=null;aGoTo(aPly+1,true);return}
  g.move(mv.san);ab3d.last([mv.from,mv.to]);ab3d.set(g,{from:mv.from,to:mv.to,ms:210});ab3d.live(true);
- $('aNoteTag').textContent='Variante libre en tablero · '+sanEs(mv.san);
- $('aNoteTxt').textContent='Probaste '+sanEs(mv.san)+' fuera de la línea principal. Pulsa cualquier jugada abajo para volver al estudio.';
+ aExtra=['Variante libre · '+sanEs(mv.san),'Probaste '+sanEs(mv.san)+' fuera de la línea principal. Pulsa Siguiente o ◀ para volver al estudio.'];
+ aRenderFeed();
 }});
 function aPosAt(n){var g=new Chess(LUCENA_FEN);for(var i=0;i<n;i++)g.move(LUCENA_SEQ[i]);return g}
-function aRenderMoves(){
- $('aMoves').innerHTML=LUCENA_SEQ.map(function(m,i){
-  var lbl=(i%2===0?(Math.floor(i/2)+1)+'. ':'… ')+sanEs(m);
-  var cls=i+1===aPly?' cur':(i+1<aPly?' past':'');
-  return '<button class="st-mv'+cls+'" data-n="'+(i+1)+'"><span>'+lbl+'</span><small>'+(i+1)+'</small></button>';
+function aRenderFeed(){
+ var list=[];
+ var start=Math.max(0,aPly-(aExtra?1:2));
+ for(var i=start;i<=aPly;i++){
+  list.push({hd:LUCENA_NOTES[i][0],txt:LUCENA_NOTES[i][1],now:!aExtra&&i===aPly});
+ }
+ if(aExtra)list.push({hd:aExtra[0],txt:aExtra[1],now:true});
+ $('aNoteFeed').innerHTML=list.map(function(it){
+  return '<div class="st-entry '+(it.now?'now':'old')+'"><div class="st-entry-hd"><span>'+it.hd+'</span></div><p>'+it.txt+'</p></div>';
  }).join('');
 }
 function aGoTo(n,animate){
- var prev=aPly;aPly=Math.max(0,Math.min(LUCENA_SEQ.length,n));
+ var prev=aPly;aPly=Math.max(0,Math.min(LUCENA_SEQ.length,n));aExtra=null;
  var g=aPosAt(aPly),hist=g.history({verbose:true}),last=hist.length?hist[hist.length-1]:null;
  var anim=(animate&&aPly===prev+1&&last)?{from:last.from,to:last.to,ms:250}:null;
  ab3d.last(last?[last.from,last.to]:[]);ab3d.set(g,anim);ab3d.live(true);
- $('aNoteTag').textContent=LUCENA_NOTES[aPly][0];
- $('aNoteTxt').textContent=LUCENA_NOTES[aPly][1];
  $('aNoteStep').textContent=(aPly===0?'Inicio · ':'Jugada '+aPly+' · ')+aPly+' / '+LUCENA_SEQ.length;
  $('aPrev').disabled=aPly===0;$('aStep').disabled=aPly>=LUCENA_SEQ.length;
- aRenderMoves();
+ aRenderFeed();
 }
 function aStopAuto(){if(aTimer){clearInterval(aTimer);aTimer=null;$('aAuto').textContent='▶ Auto'}}
-$('aMoves').onclick=function(e){var b=e.target.closest('button');if(b){aStopAuto();aGoTo(+b.dataset.n,true)}};
 $('aStep').onclick=function(){aStopAuto();aGoTo(aPly+1,true)};
 $('aPrev').onclick=function(){aStopAuto();aGoTo(aPly-1,false)};
 $('aReset').onclick=function(){aStopAuto();aGoTo(0,false)};

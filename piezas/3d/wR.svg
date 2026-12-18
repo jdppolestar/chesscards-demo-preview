@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 132">
+<defs>
+ <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1B120B" stop-opacity=".55"/><stop offset="65%" stop-color="#1B120B" stop-opacity=".26"/><stop offset="100%" stop-color="#1B120B" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="15%" y1="0%" x2="88%" y2="0%"><stop offset="0%" stop-color="#FFFDF7"/><stop offset="28%" stop-color="#F6EBD4"/><stop offset="62%" stop-color="#D7C099"/><stop offset="88%" stop-color="#A88A60"/><stop offset="100%" stop-color="#CBB289"/></linearGradient>
+ <radialGradient id="top" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#EAD8B8"/><stop offset="100%" stop-color="#B09064"/></radialGradient>
+</defs>
+<ellipse cx="53" cy="119" rx="32" ry="10.5" fill="url(#sh)"/>
+<!-- Base -->
+<path d="M23 114 C23 122 77 122 77 114 L74 104 C74 111 26 111 26 104 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.6"/>
+<ellipse cx="50" cy="104" rx="24" ry="7" fill="url(#top)" stroke="#4A3520" stroke-width="1.5"/>
+<path d="M29 102 C29 108 71 108 71 102 L66 92 C66 97 34 97 34 92 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.5"/>
+<!-- Tower -->
+<path d="M35 92 L38 48 L62 48 L65 92 C65 97 35 97 35 92 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.5"/>
+<path d="M39 91 L41.5 50 L45.5 50 L44 91 Z" fill="#FFFFFF" opacity=".55"/>
+<!-- Turret collar -->
+<path d="M35 48 L30 41 L70 41 L65 48 C65 52 35 52 35 48 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.5"/>
+<!-- Battlements -->
+<path d="M30 41 L30 24 L39 24 L39 31 L45.5 31 L45.5 24 L54.5 24 L54.5 31 L61 31 L61 24 L70 24 L70 41 C70 45 30 45 30 41 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M33 25.5 L37 25.5 L37 40 L33 40 Z" fill="#FFFFFF" opacity=".55"/>
+<ellipse cx="50" cy="28" rx="13" ry="3.2" fill="#8C6D46" opacity=".35"/>
+</svg>

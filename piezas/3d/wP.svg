@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 132">
+<defs>
+ <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1B120B" stop-opacity=".5"/><stop offset="65%" stop-color="#1B120B" stop-opacity=".22"/><stop offset="100%" stop-color="#1B120B" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="15%" y1="0%" x2="88%" y2="0%"><stop offset="0%" stop-color="#FFFDF7"/><stop offset="28%" stop-color="#F6EBD4"/><stop offset="62%" stop-color="#D7C099"/><stop offset="88%" stop-color="#A88A60"/><stop offset="100%" stop-color="#CBB289"/></linearGradient>
+ <radialGradient id="sphere" cx="34%" cy="28%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#F6EBD4"/><stop offset="72%" stop-color="#C9AC80"/><stop offset="100%" stop-color="#8F7049"/></radialGradient>
+ <radialGradient id="top" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#EAD8B8"/><stop offset="100%" stop-color="#B09064"/></radialGradient>
+</defs>
+<ellipse cx="53" cy="119" rx="28" ry="9.5" fill="url(#sh)"/>
+<!-- Base -->
+<path d="M27 114 C27 121 73 121 73 114 L70 105 C70 111 30 111 30 105 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.6"/>
+<ellipse cx="50" cy="105" rx="20" ry="6" fill="url(#top)" stroke="#4A3520" stroke-width="1.5"/>
+<!-- Stem -->
+<path d="M33 103 C37 88 40 76 41 64 L59 64 C60 76 63 88 67 103 C67 108 33 108 33 103 Z" fill="url(#body)" stroke="#4A3520" stroke-width="1.5"/>
+<path d="M38 102 C41 88 43 76 44 65 L47.5 65 C47 76 45 88 42.5 102 Z" fill="#FFFFFF" opacity=".55"/>
+<!-- Collar -->
+<ellipse cx="50" cy="64" rx="14" ry="4.5" fill="url(#body)" stroke="#4A3520" stroke-width="1.5"/>
+<!-- Head sphere -->
+<circle cx="50" cy="48" r="15.5" fill="url(#sphere)" stroke="#4A3520" stroke-width="1.6"/>
+<ellipse cx="44" cy="42" rx="4.5" ry="3.2" transform="rotate(-25 44 42)" fill="#FFFFFF" opacity=".82"/>
+</svg>

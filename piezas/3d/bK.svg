@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 132">
+<defs>
+ <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0D0805" stop-opacity=".62"/><stop offset="65%" stop-color="#0D0805" stop-opacity=".3"/><stop offset="100%" stop-color="#0D0805" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="12%" y1="0%" x2="90%" y2="0%"><stop offset="0%" stop-color="#5B4D46"/><stop offset="22%" stop-color="#3A2F2A"/><stop offset="52%" stop-color="#221C19"/><stop offset="84%" stop-color="#14100E"/><stop offset="100%" stop-color="#332A26"/></linearGradient>
+ <radialGradient id="top" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#6B5C54"/><stop offset="55%" stop-color="#2C2420"/><stop offset="100%" stop-color="#120E0C"/></radialGradient>
+</defs>
+<ellipse cx="53" cy="119" rx="34" ry="11" fill="url(#sh)"/>
+<!-- Base -->
+<path d="M22 114 C22 123 78 123 78 114 L75 104 C75 111 25 111 25 104 Z" fill="url(#body)" stroke="#0C0908" stroke-width="1.6"/>
+<ellipse cx="50" cy="104" rx="25" ry="7.2" fill="url(#top)" stroke="#0C0908" stroke-width="1.5"/>
+<path d="M27 102 C27 109 73 109 73 102 L68 91 C68 97 32 97 32 91 Z" fill="url(#body)" stroke="#0C0908" stroke-width="1.5"/>
+<ellipse cx="50" cy="91" rx="18" ry="5.2" fill="url(#top)" stroke="#0C0908" stroke-width="1.4"/>
+<!-- Stem -->
+<path d="M34 90 C37 74 39 58 37 46 L63 46 C61 58 63 74 66 90 C66 95 34 95 34 90 Z" fill="url(#body)" stroke="#0C0908" stroke-width="1.5"/>
+<!-- Specular sheen -->
+<path d="M39 89 C41 74 42 59 41 48 L44.5 48 C45.5 59 44.5 74 42.5 89 Z" fill="#FFFFFF" opacity=".26"/>
+<!-- Collar -->
+<ellipse cx="50" cy="46" rx="17" ry="5.5" fill="url(#body)" stroke="#0C0908" stroke-width="1.5"/>
+<ellipse cx="50" cy="43" rx="15" ry="4.5" fill="url(#top)" stroke="#0C0908" stroke-width="1.4"/>
+<!-- Crown -->
+<path d="M36 42 L31 24 C31 19 69 19 69 24 L64 42 C64 46 36 46 36 42 Z" fill="url(#body)" stroke="#0C0908" stroke-width="1.5"/>
+<ellipse cx="50" cy="24" rx="19" ry="5.8" fill="url(#top)" stroke="#0C0908" stroke-width="1.5"/>
+<path d="M37 40 L34 26 L37.5 26 L40.5 40 Z" fill="#FFFFFF" opacity=".24"/>
+<!-- Cross -->
+<path d="M46.5 23 L46.5 14 L40 14 L40 9 L46.5 9 L46.5 3 L53.5 3 L53.5 9 L60 9 L60 14 L53.5 14 L53.5 23 Z" fill="url(#body)" stroke="#0C0908" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M47.8 4.5 L50 4.5 L50 22 L47.8 22 Z" fill="#FFFFFF" opacity=".3"/>
+</svg>
