@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>ChessCards · Academia Chamberí</title>
 <style>
@@ -12,7 +12,7 @@
 @font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2");font-weight:700}
 :root{--papel:#EEEDE3;--hoja:#F7F5EE;--sec:#D6CEC2;--carta:#FFFFFF;--tinta:#58525A;--tinta2:#252227;--hoy:#FDA200;--azul:#009DFF;--ok:#4BC292;--ko:#FE5F55;--grafito:#625D66;--clara:#E2EAE6;--oscura:#93AFAA;--coord:#A98563}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--tinta2);overflow:hidden}
+html,body{margin:0;width:100%;height:100%;position:fixed;inset:0;background:var(--tinta2);overflow:hidden}
 body{font-family:Plex,"IBM Plex Sans",system-ui,sans-serif;color:var(--tinta2);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 .g{display:block;fill:currentColor;stroke:currentColor}
@@ -31,6 +31,12 @@ body.raton #nav{opacity:1}
 #nav button{width:24px;height:6px;padding:0;border:0;border-radius:3px;background:var(--sec)}
 #nav button.on{background:var(--tinta);width:36px}
 #navLabel{font-size:13px;font-weight:600;color:var(--grafito);margin-right:8px}
+/* controles táctiles fuera del escenario (solo en móvil/tablet) */
+#touchNav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(22px,env(safe-area-inset-bottom));display:none;align-items:center;justify-content:center;gap:14px;z-index:999}
+#touchNav button{min-width:56px;height:46px;padding:0 18px;border-radius:99px;border:2px solid rgba(238,237,227,.3);background:rgba(37,34,39,.86);color:var(--papel);font:700 18px/1 Plex,system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#touchNav span{color:rgba(238,237,227,.82);font:600 14px/1 Plex,system-ui,sans-serif;min-width:120px;text-align:center}
+@media(pointer:coarse),(hover:none),(max-width:900px){#touchNav{display:flex}}
+body.touch #touchNav{display:flex}
 
 /* índice rápido (tecla I) */
 #idx{position:absolute;inset:0;background:rgba(37,34,39,.62);z-index:40;display:none;place-items:center}
@@ -1590,6 +1596,11 @@ Meta: gana · Juegas: blancas
  <nav id="nav" aria-hidden="true"></nav>
  <div id="idx"><div class="box"><h3>Escenas · Academia Chamberí</h3><ol id="idxList"></ol></div></div>
 </div>
+<div id="touchNav" aria-label="Navegación táctil">
+ <button type="button" id="tPrev" aria-label="Anterior">◀</button>
+ <span id="tLbl"></span>
+ <button type="button" id="tNext" aria-label="Siguiente">▶</button>
+</div>
 
 <script src="lib/chess.global.js"></script>
 <script>
@@ -1633,6 +1644,7 @@ function show(i,dir){
  var btns=$('nav').querySelectorAll('button');
  for(var j=0;j<btns.length;j++)btns[j].classList.toggle('on',j===cur);
  $('navLabel').textContent=ESC[cur].dataset.titulo||'';
+ if($('tLbl'))$('tLbl').textContent=ESC[cur].dataset.titulo||'';
  if(location.hash!=='#'+ESC[cur].id)history.replaceState(null,'','#'+ESC[cur].id);
  if(ESC[cur].id!=='video'&&$('vid'))$('vid').pause();
  if(ESC[cur].id!=='acompana'&&typeof aStopAuto==='function')aStopAuto();
@@ -1660,6 +1672,24 @@ addEventListener('keydown',function(e){
  else if(e.key>='0'&&e.key<='9'){var n=+e.key;if(n<ESC.length)show(n,n>=cur?1:-1)}
 });
 var rt;addEventListener('mousemove',function(){document.body.classList.add('raton');clearTimeout(rt);rt=setTimeout(function(){document.body.classList.remove('raton')},1800)});
+if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');
+if($('tPrev'))$('tPrev').onclick=function(){navStep(-1)};
+if($('tNext'))$('tNext').onclick=function(){navStep(1)};
+(function(){
+ var sx=0,sy=0,ok=false;
+ addEventListener('touchstart',function(e){
+  if(e.touches.length!==1){ok=false;return}
+  var t=e.target;
+  if(t&&t.closest&&t.closest('.board,.board3d,input,textarea,button,a')){ok=false;return}
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;ok=true;
+ },{passive:true});
+ addEventListener('touchend',function(e){
+  if(!ok||!e.changedTouches.length)return;
+  ok=false;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){navStep(dx<0?1:-1)}
+ },{passive:true});
+})();
 
 /* ---------- tablero persistente único (cero flashes en todo el deck) ---------- */
 var FILES='abcdefgh';
