@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pre-beta · Academia Chamberí</title>
+<meta name="description" content="Apúntate a la pre-beta gratuita y open source. Solo pedimos tu correo.">
+<meta name="theme-color" content="#EEEDE3">
+<!--
+  REDIRECCIÓN A LA WEB FINAL:
+  Cuando exista el dominio definitivo, sustituye esta página por:
+  <meta http-equiv="refresh" content="0;url=https://TU-DOMINIO-FINAL/">
+  <script>location.replace('https://TU-DOMINIO-FINAL/');</script>
+-->
+<style>
+:root{
+ --papel:#EEEDE3;--carta:#FFFFFF;--hoja:#F7F6EE;
+ --tinta:#58525A;--tinta2:#252227;--grafito:#625D66;--sec:#D2CBC1;
+ --hoy:#FDA200;--ok:#4BC292;--ko:#FF4B42;--azul:#009DFF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--papel);color:var(--tinta2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;justify-content:center;padding:24px 16px 40px}
+.wrap{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 2px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--tinta2);color:var(--papel);padding:6px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;flex:none;box-shadow:3px 3px 0 rgba(37,34,39,.18)}
+.logo svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;--hole:var(--tinta2)}
+.brand-txt b{display:block;font-size:15px;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grafito)}
+
+.card{background:var(--carta);border:3px solid var(--tinta);border-radius:20px;box-shadow:7px 7px 0 var(--tinta2);padding:24px 22px;display:flex;flex-direction:column;gap:18px}
+.head h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.025em}
+.head p{margin:8px 0 0;font-size:15.5px;line-height:1.45;color:var(--grafito)}
+
+form{display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;color:var(--tinta2)}
+.lbl em{font-style:normal;font-size:12px;font-weight:600;color:var(--grafito)}
+.lbl em.req{color:#B36B00;background:#FFF4DC;padding:2px 8px;border-radius:99px}
+
+input[type="email"],input[type="text"],textarea{
+ width:100%;border:2.5px solid var(--tinta);border-radius:12px;background:var(--hoja);
+ padding:13px 14px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.35;color:var(--tinta2);outline:none;transition:border-color .15s,background .15s
+}
+input:focus,textarea:focus{border-color:var(--azul);background:#fff}
+input.mal{border-color:var(--ko);background:#FFF5F5}
+textarea{resize:vertical;min-height:92px}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+ appearance:none;border:2.5px solid var(--sec);background:var(--hoja);color:var(--tinta);
+ border-radius:99px;padding:9px 14px;font:700 14px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s
+}
+.pill:active{transform:scale(.97)}
+.pill.on{background:#FFF4DC;border-color:var(--hoy);color:var(--tinta2);box-shadow:2px 2px 0 var(--tinta2)}
+
+.btn{
+ appearance:none;width:100%;border:3px solid var(--tinta2);border-radius:14px;
+ background:var(--hoy);color:var(--tinta2);padding:15px 18px;
+ font:700 17px/1.1 inherit;cursor:pointer;box-shadow:4px 4px 0 var(--tinta2);
+ transition:transform .1s,opacity .15s
+}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta2)}
+.btn:disabled{opacity:.65;cursor:default}
+
+.msg{font-size:14px;font-weight:600;color:var(--grafito);margin:0;min-height:18px}
+.msg.err{color:var(--ko)}
+
+.done{display:none;flex-direction:column;gap:14px;text-align:left}
+.done.show{display:flex}
+.done-badge{align-self:flex-start;background:var(--ok);color:var(--tinta2);border:2.5px solid var(--tinta2);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.done h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.02em}
+.done p{margin:0;font-size:15.5px;line-height:1.45;color:var(--grafito)}
+.sum{background:var(--hoja);border:2px solid var(--sec);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--tinta2)}
+.sum b{color:var(--grafito);font-weight:600}
+.link-btn{align-self:flex-start;background:none;border:0;padding:4px 0;font:700 14px inherit;color:var(--tinta);text-decoration:underline;cursor:pointer}
+
+.foot{text-align:center;font-size:12.5px;color:var(--grafito);line-height:1.45;padding:0 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="aperturas" viewBox="0 0 100 100"><path stroke="none" d="M47 24C36 15 20 13 5 18L5 80C20 75 36 77 47 86ZM53 24C64 15 80 13 95 18L95 80C80 75 64 77 53 86Z"/><path fill="none" stroke="var(--hole)" stroke-width="5" stroke-linecap="round" d="M14 32Q28 30 39 36M86 32Q72 30 61 36M14 48Q28 46 39 52M86 48Q72 46 61 52"/></symbol>
+ <symbol id="tactica" viewBox="0 0 100 100"><path stroke="none" d="M62 3L18 56L45 56L35 97L82 40L55 40L70 3Z"/></symbol>
+ <symbol id="calculo" viewBox="0 0 100 100"><rect x="14" y="4" width="72" height="12" rx="5" stroke="none"/><rect x="14" y="84" width="72" height="12" rx="5" stroke="none"/><path fill="none" stroke-width="7" stroke-linejoin="round" d="M24 16L24 26L45 50L24 74L24 84L76 84L76 74L55 50L76 26L76 16"/><path stroke="none" d="M33 30L67 30L50 47ZM50 60L70 80L30 80Z"/></symbol>
+ <symbol id="finales" viewBox="0 0 100 100"><g stroke="none"><rect x="30" y="2" width="7" height="22"/><rect x="23" y="8" width="21" height="7"/><path d="M10 30L57 30L49 72L18 72Z"/><rect x="6" y="76" width="55" height="16" rx="4"/><circle cx="80" cy="47" r="11"/><path d="M72 58L88 58L93 78L67 78Z"/><rect x="63" y="81" width="34" height="11" rx="3"/></g></symbol>
+ <symbol id="modelo" viewBox="0 0 100 100"><g stroke="none"><path d="M8 70L13 30L32 52L50 18L68 52L87 30L92 70Z"/><rect x="8" y="76" width="84" height="14" rx="4"/><circle cx="13" cy="25" r="7"/><circle cx="50" cy="12" r="8"/><circle cx="87" cy="25" r="7"/></g></symbol>
+ <symbol id="analisis" viewBox="0 0 100 100"><circle cx="41" cy="41" r="27" fill="none" stroke-width="12"/><path d="M63 63L90 90" fill="none" stroke-width="17" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="wrap">
+ <header class="brand">
+  <div class="logo" aria-hidden="true">
+   <svg><use href="#aperturas"/></svg><svg><use href="#tactica"/></svg><svg><use href="#calculo"/></svg>
+   <svg><use href="#finales"/></svg><svg><use href="#modelo"/></svg><svg><use href="#analisis"/></svg>
+  </div>
+  <div class="brand-txt">
+   <span>Academia Chamberí</span>
+   <b>Pre-beta abierta · Gratis y open source</b>
+  </div>
+ </header>
+
+ <section class="card">
+  <div class="head" id="headBox">
+   <h1>Entra antes que nadie</h1>
+   <p>Tu material de ajedrez en una sola mesa. Déjanos tu correo para mandarte el acceso.</p>
+  </div>
+
+  <form id="betaForm" novalidate>
+   <div class="field">
+    <label class="lbl" for="fEmail"><span>Correo electrónico</span><em class="req">Obligatorio</em></label>
+    <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required>
+   </div>
+
+   <div class="field">
+    <label class="lbl" for="fNombre"><span>Nombre</span><em>Opcional</em></label>
+    <input id="fNombre" name="nombre" type="text" autocomplete="name" placeholder="Cómo quieres que te llamemos">
+   </div>
+
+   <div class="field">
+    <span class="lbl"><span>Nivel de experiencia</span><em>Opcional</em></span>
+    <div class="pills" id="nivelPills" role="group" aria-label="Nivel de experiencia">
+     <button type="button" class="pill" data-v="Empezando">Empezando</button>
+     <button type="button" class="pill" data-v="< 1400">&lt; 1400</button>
+     <button type="button" class="pill" data-v="1400 – 1800">1400 – 1800</button>
+     <button type="button" class="pill" data-v="1800 – 2100">1800 – 2100</button>
+     <button type="button" class="pill" data-v="+2100 / Monitor">+2100 / Monitor</button>
+    </div>
+   </div>
+
+   <div class="field">
+    <label class="lbl" for="fIdea"><span>¿Qué te gustaría ver en la app?</span><em>Opcional</em></label>
+    <textarea id="fIdea" name="idea" placeholder="Ej.: importar mis partidas del club, entrenar finales con tablero electrónico, repertorios..."></textarea>
+   </div>
+
+   <button class="btn" id="submitBtn" type="submit">Quiero entrar en la pre-beta</button>
+   <p class="msg" id="fMsg">Solo usaremos tu correo para enviarte tu invitación.</p>
+  </form>
+
+  <div class="done" id="doneBox">
+   <span class="done-badge">✓ Apuntado</span>
+   <h2>¡Gracias! Ya estás en la lista de la pre-beta.</h2>
+   <p>Te escribiremos en cuanto abramos los primeros códigos de acceso para socios.</p>
+   <div class="sum" id="doneSum"></div>
+   <button type="button" class="link-btn" id="resetBtn">Apuntar a otra persona</button>
+  </div>
+ </section>
+
+ <footer class="foot">Gratis. Para siempre. Open source. Sin spam ni cesión de datos.</footer>
+</main>
+
+<script>
+(function(){
+ 'use strict';
+ var DESTINO = 'https://script.google.com/macros/s/AKfycbxOKpscryAqwtPlBXrOKfAhBoubrKPRNu9rLAhUyTh6LeC4YjhhJ5pJ_nDEQD_eB6kEyw/exec';
+ var form = document.getElementById('betaForm');
+ var headBox = document.getElementById('headBox');
+ var doneBox = document.getElementById('doneBox');
+ var doneSum = document.getElementById('doneSum');
+ var fEmail = document.getElementById('fEmail');
+ var fNombre = document.getElementById('fNombre');
+ var fIdea = document.getElementById('fIdea');
+ var fMsg = document.getElementById('fMsg');
+ var submitBtn = document.getElementById('submitBtn');
+ var nivel = '';
+
+ document.getElementById('nivelPills').addEventListener('click', function(e){
+  var b = e.target.closest('.pill');
+  if(!b) return;
+  var same = b.classList.contains('on');
+  document.querySelectorAll('#nivelPills .pill').forEach(function(x){ x.classList.remove('on'); });
+  if(same){ nivel = ''; } else { b.classList.add('on'); nivel = b.dataset.v; }
+ });
+
+ fEmail.addEventListener('input', function(){
+  fEmail.classList.remove('mal');
+  if(fMsg.classList.contains('err')){ fMsg.className = 'msg'; fMsg.textContent = 'Solo usaremos tu correo para enviarte tu invitación.'; }
+ });
+
+ function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+ form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = fEmail.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+   fEmail.classList.add('mal');
+   fMsg.className = 'msg err';
+   fMsg.textContent = 'Escribe un correo válido para que podamos avisarte.';
+   fEmail.focus();
+   return;
+  }
+  var nombre = fNombre.value.trim();
+  var idea = fIdea.value.trim();
+  var partes = ['chamberi-qr'];
+  if(nombre) partes.push('Nombre: ' + nombre);
+  if(nivel) partes.push('Nivel: ' + nivel);
+  if(idea) partes.push('Idea: ' + idea);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando…';
+
+  try{
+   var saved = JSON.parse(localStorage.getItem('chc_prebeta_qr') || '[]');
+   saved.push({ email: email, nombre: nombre, nivel: nivel, idea: idea, ts: new Date().toISOString() });
+   localStorage.setItem('chc_prebeta_qr', JSON.stringify(saved));
+  }catch(err){}
+
+  var fd = new URLSearchParams();
+  fd.append('email', email);
+  fd.append('nombre', nombre);
+  fd.append('nivel', nivel);
+  fd.append('idea', idea);
+  fd.append('origen', partes.join(' | '));
+
+  var finish = function(){
+   var rows = ['<div><b>Correo:</b> ' + esc(email) + '</div>'];
+   if(nombre) rows.push('<div><b>Nombre:</b> ' + esc(nombre) + '</div>');
+   if(nivel) rows.push('<div><b>Nivel:</b> ' + esc(nivel) + '</div>');
+   if(idea) rows.push('<div><b>Idea:</b> ' + esc(idea) + '</div>');
+   doneSum.innerHTML = rows.join('');
+   form.style.display = 'none';
+   headBox.style.display = 'none';
+   doneBox.classList.add('show');
+   submitBtn.disabled = false;
+   submitBtn.textContent = 'Quiero entrar en la pre-beta';
+  };
+
+  if(navigator.onLine){
+   fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: fd })
+    .catch(function(){})
+    .finally(finish);
+  }else{
+   finish();
+  }
+ });
+
+ document.getElementById('resetBtn').addEventListener('click', function(){
+  form.reset();
+  nivel = '';
+  document.querySelectorAll('#nivelPills .pill').forEach(function(x){ x.classList.remove('on'); });
+  doneBox.classList.remove('show');
+  form.style.display = '';
+  headBox.style.display = '';
+  fEmail.focus();
+ });
+})();
+</script>
+</body>
+</html>
