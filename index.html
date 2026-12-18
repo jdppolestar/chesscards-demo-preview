@@ -1584,6 +1584,54 @@ Meta: gana · Juegas: blancas
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
+/* ---------- motor de sonido Web Audio (100 % offline, sin archivos externos) ---------- */
+var SND=(function(){
+ var ctx=null,nBuf=null;
+ function ac(){
+  try{
+   if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}
+   if(ctx.state==='suspended')ctx.resume().catch(function(){});
+   return ctx;
+  }catch(e){return null}
+ }
+ function noise(c){
+  if(!nBuf||nBuf.sampleRate!==c.sampleRate){
+   nBuf=c.createBuffer(1,Math.floor(c.sampleRate*0.12),c.sampleRate);
+   var d=nBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  return nBuf;
+ }
+ function tone(f0,f1,dur,type,vol,delay){
+  var c=ac();if(!c)return;
+  var t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f0,t);
+  if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(vol||0.12,t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.02);
+ }
+ function burst(freq,q,dur,vol,delay){
+  var c=ac();if(!c)return;
+  var t=c.currentTime+(delay||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=noise(c);f.type='bandpass';f.frequency.setValueAtTime(freq,t);f.Q.setValueAtTime(q||1.5,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||0.14,t+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);s.stop(t+dur+0.02);
+ }
+ addEventListener('pointerdown',ac,{passive:true});
+ addEventListener('keydown',ac,{passive:true});
+ return {
+  wood:function(heavy){burst(heavy?720:980,1.6,0.045,heavy?0.18:0.13);tone(heavy?155:195,heavy?82:105,0.065,'triangle',heavy?0.18:0.12)},
+  card:function(){burst(2400,1.1,0.036,0.09);tone(420,260,0.035,'sine',0.05)},
+  tick:function(go){if(go){tone(880,880,0.14,'triangle',0.14);tone(1320,1320,0.22,'sine',0.12,0.04)}else{tone(620,580,0.075,'triangle',0.12)}},
+  ok:function(){tone(523.25,523.25,0.12,'triangle',0.11);tone(783.99,783.99,0.20,'triangle',0.11,0.075)},
+  ko:function(){tone(210,145,0.16,'triangle',0.11)},
+  connect:function(){tone(587.33,587.33,0.09,'sine',0.09);tone(880,880,0.16,'sine',0.09,0.07)},
+  clash:function(){burst(1400,0.9,0.18,0.14);tone(140,68,0.28,'sawtooth',0.09);tone(523.25,783.99,0.22,'triangle',0.09,0.09)},
+  fanfare:function(){tone(523.25,523.25,0.14,'triangle',0.10,0);tone(659.25,659.25,0.14,'triangle',0.10,0.08);tone(783.99,783.99,0.18,'triangle',0.11,0.16);tone(1046.5,1046.5,0.32,'sine',0.11,0.24)}
+ };
+})();
 var ES={K:'R',Q:'D',R:'T',B:'A',N:'C'};
 function sanEs(s){return s.replace(/^[KQRBN]/,function(x){return ES[x]}).replace(/=([QRBN])/,function(a,x){return '='+ES[x]})}
 function esToEn(s){var m={R:'K',D:'Q',T:'R',A:'B',C:'N'};return s.replace(/^0-0-0/,'O-O-O').replace(/^0-0/,'O-O').replace(/^[RDTAC]/,function(x){return m[x]}).replace(/=([DTAC])/,function(a,x){return '='+m[x]})}
@@ -1903,10 +1951,10 @@ function ingSetStep(target){
  if(target===1){
   ingReset();
   ingStep=1;
-  $('src1').classList.add('ok');$('src1n').textContent='312';
+  $('src1').classList.add('ok');$('src1n').textContent='312';SND.connect();
   $('ingSync').classList.add('ok');$('ingSyncN').textContent='312';$('ingSyncS').textContent='Sincronizado';
-  setTimeout(function(){if(ingStep>=1){$('src2').classList.add('ok');$('src2n').textContent='96'}},180);
-  setTimeout(function(){if(ingStep>=1){$('src3').classList.add('ok');$('src3n').textContent='5'}},340);
+  setTimeout(function(){if(ingStep>=1){$('src2').classList.add('ok');$('src2n').textContent='96';SND.card()}},180);
+  setTimeout(function(){if(ingStep>=1){$('src3').classList.add('ok');$('src3n').textContent='5';SND.card()}},340);
   $('ingCount').textContent='3 fuentes listas';
   $('ingHint').textContent='Fuentes sincronizadas · pulsa «Ordenar en palos»';$('ingHint').classList.add('ok');
   $('ingBtn').textContent='Ordenar en palos';
@@ -1924,7 +1972,7 @@ function ingSetStep(target){
  $('ingLib').querySelectorAll('.suit-box').forEach(function(b,i){
   setTimeout(function(){
    if(ingStep<2)return;
-   b.classList.add('on');
+   b.classList.add('on');SND.card();
    b.querySelector('.suit-stat b').textContent=b.dataset.n;
    b.querySelector('.suit-mid p').textContent=b.dataset.m;
    var bd=b.querySelector('.suit-badge');bd.textContent=b.dataset.b;bd.className='suit-badge '+b.dataset.bc;
@@ -1966,7 +2014,7 @@ function planSetStep(target){
  if(target<=0){planReset();return}
  if(target===1){
   planReset();
-  planStep=1;
+  planStep=1;SND.connect();
   document.querySelectorAll('#plan .sig-row').forEach(function(r){
    r.classList.add('show');
    var bar=r.querySelector('.sig-tr i');bar.style.width=bar.dataset.w+'%';
@@ -1988,8 +2036,8 @@ function planSetStep(target){
  planStep=2;
  $('handMeta').textContent='3 cartas · 17 min';
  $('wkNote').textContent='Martes 15 activo · descanso el fin de semana';
- $('planWk').querySelectorAll('.wk-day').forEach(function(d,i){setTimeout(function(){if(planStep>=2)d.classList.add('on')},i*55)});
- $('planHand').querySelectorAll('.mini-card').forEach(function(c,i){setTimeout(function(){if(planStep>=2)c.classList.add('on')},120+i*85)});
+ $('planWk').querySelectorAll('.wk-day').forEach(function(d,i){setTimeout(function(){if(planStep>=2){d.classList.add('on');if(i%2===0)SND.card()}},i*55)});
+ $('planHand').querySelectorAll('.mini-card').forEach(function(c,i){setTimeout(function(){if(planStep>=2){c.classList.add('on');SND.card()}},120+i*85)});
  $('planBtn').textContent='Ir al martes · Táctica →';
 }
 $('planBtn').onclick=function(){
@@ -2046,26 +2094,26 @@ function reset(){clearInterval(S.timer);S={i:0,ply:0,g:null,t0:0,timer:null,res:
  $('tFin').classList.remove('on');$('tCuenta').classList.remove('on');$('tInicio').classList.add('on')}
 function cuenta(){$('tInicio').classList.remove('on');var c=$('tCuenta'),n=$('tN');c.classList.add('on');var seq=['3','2','1','¡Ya!'],j=0;
  (function paso(){if(j>=seq.length){c.classList.remove('on');S.t0=Date.now();S.timer=setInterval(reloj,200);reloj();tb.live(true);return}
-  n.textContent=seq[j];n.className='pop'+(j===3?' ya':'');void n.offsetWidth;j++;setTimeout(paso,j===4?650:800)})()}
+  n.textContent=seq[j];n.className='pop'+(j===3?' ya':'');void n.offsetWidth;SND.tick(j===3);j++;setTimeout(paso,j===4?650:800)})()}
 function siguiente(){S.busy=false;S.i++;if(S.i>=POLGAR.length||restante()===0){terminar();return}cargar()}
-function acierto(){S.res.push(true);S.racha++;S.mejor=Math.max(S.mejor,S.racha);
+function acierto(){S.res.push(true);S.racha++;S.mejor=Math.max(S.mejor,S.racha);SND.ok();
  status('¡Mate!','ok');pasos();celebra(0,false);S.busy=true;tb.live(false);setTimeout(siguiente,850)}
-function fallo(from,to){S.res.push(false);S.racha=0;pasos();S.busy=true;tb.live(false);tb.mark({});
+function fallo(from,to){S.res.push(false);S.racha=0;SND.ko();pasos();S.busy=true;tb.live(false);tb.mark({});
  if(from)tb.mark((function(){var m={};m[from]='ko';m[to]='ko';return m})());
  var p=POLGAR[S.i],rest=p.sol.slice(S.ply),k=0;
  status('Era '+p.sol.filter(function(_,j){return j%2===0&&j>=S.ply}).map(sanEs).join(' … ')+'.','fail');
  (function juega(){if(k>=rest.length){setTimeout(siguiente,850);return}
   var c=new Chess(S.g.fen()),m=c.move(rest[k]);tb.arrows([[m.from,m.to,k%2===0?'#2f9e6e':'#58525A']]);
-  setTimeout(function(){S.g.move(rest[k]);tb.arrows([]);tb.last([m.from,m.to]);tb.set(S.g,{from:m.from,to:m.to,ms:240});k++;setTimeout(juega,460)},520)})()}
+  setTimeout(function(){S.g.move(rest[k]);SND.wood();tb.arrows([]);tb.last([m.from,m.to]);tb.set(S.g,{from:m.from,to:m.to,ms:240});k++;setTimeout(juega,460)},520)})()}
 function tMove(from,to,dragged){if(S.busy||S.fin)return;var mv=tryMove(S.g,from,to);
  if(!mv)return;
  var p=POLGAR[S.i];
  if(mv.san!==p.sol[S.ply]){fallo(from,to);return}
- S.g.move(mv.san);S.ply++;tb.last([mv.from,mv.to]);
+ S.g.move(mv.san);SND.wood();S.ply++;tb.last([mv.from,mv.to]);
  if(S.ply>=p.sol.length){var mk={};mk[mv.to]='ok';tb.mark(mk);tb.set(S.g,dragged?null:{from:mv.from,to:mv.to,ms:180});acierto();return}
  tb.set(S.g,dragged?null:{from:mv.from,to:mv.to,ms:180});
  tb.live(false);status('Bien. Responden las negras…');
- setTimeout(function(){var r=S.g.move(p.sol[S.ply]);S.ply++;tb.last([r.from,r.to]);tb.set(S.g,{from:r.from,to:r.to,ms:220});tb.live(true);status('Ahora, el mate.')},480)}
+ setTimeout(function(){var r=S.g.move(p.sol[S.ply]);SND.wood();S.ply++;tb.last([r.from,r.to]);tb.set(S.g,{from:r.from,to:r.to,ms:220});tb.live(true);status('Ahora, el mate.')},480)}
 function terminar(){if(S.fin)return;S.fin=true;clearInterval(S.timer);tb.live(false);pasos();
  var ac=S.res.filter(function(r){return r}).length,used=Math.min(TOTAL,Date.now()-S.t0),s=Math.round(used/1000);
  var t=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -2077,7 +2125,7 @@ function terminar(){if(S.fin)return;S.fin=true;clearInterval(S.timer);tb.live(fa
    '<div class="inf-col"><b>'+t+'</b><span>Tiempo</span></div>'+
    '<div class="inf-col"><b>'+S.mejor+'</b><span>Mejor racha</span></div>'+
   '</div>';
- setTimeout(function(){$('tFin').classList.add('on');celebra(0,true)},420)}
+ setTimeout(function(){$('tFin').classList.add('on');celebra(0,true);SND.fanfare()},420)}
 $('tGo').onclick=cuenta;$('tOtra').onclick=function(){reset();cuenta()};
 reset();
 
@@ -2184,22 +2232,22 @@ function pReply(){
  }
  pBusy=true;
  setTimeout(function(){
-  var r=pG.move(M.moves[pPly]);pPly++;pb.last([r.from,r.to]);pb.set(pG,{from:r.from,to:r.to,ms:210});pBusy=false;pRenderLine();
-  if(pPly>=M.moves.length){pReply();return}
+  var r=pG.move(M.moves[pPly]);SND.wood();pPly++;pb.last([r.from,r.to]);pb.set(pG,{from:r.from,to:r.to,ms:210});pBusy=false;pRenderLine();
+  if(pPly>=M.moves.length){SND.ok();pReply();return}
   if(pMode==='ap'&&pPhase==='learn')pShowLearnArrow();
  },420);
 }
 function pMove(from,to,dragged){
  if(pBusy)return;var M=PMODES[pMode],mv=tryMove(pG,from,to);if(!mv)return;
  if(mv.san===M.moves[pPly]){
-  pG.move(mv.san);pPly++;pb.arrows([]);pb.mark({});pb.last([mv.from,mv.to]);pb.set(pG,dragged?null:{from:mv.from,to:mv.to,ms:180});
+  pG.move(mv.san);SND.wood();pPly++;pb.arrows([]);pb.mark({});pb.last([mv.from,mv.to]);pb.set(pG,dragged?null:{from:mv.from,to:mv.to,ms:180});
   $('pStatus').className='status ok';$('pStatus').textContent=(pMode==='ap'&&pPhase==='learn')?'Correcto. Responden las negras…':'Bien: '+sanEs(mv.san)+'.';pReply();return;
  }
- if(pMode==='ap'&&pPhase==='learn'){pShowLearnArrow();return}
- pFails[pPly]=true;pBusy=true;
+ if(pMode==='ap'&&pPhase==='learn'){SND.ko();pShowLearnArrow();return}
+ pFails[pPly]=true;pBusy=true;SND.ko();
  $('pStatus').className='status fail';$('pStatus').textContent='En tu repertorio era '+sanEs(M.moves[pPly])+'.';
  var w=new Chess(pG.fen()).move(M.moves[pPly]);pb.arrows([[w.from,w.to,'#2f9e6e']]);
- setTimeout(function(){pG.move(M.moves[pPly]);pPly++;pb.arrows([]);pb.last([w.from,w.to]);pb.set(pG,{from:w.from,to:w.to,ms:220});pBusy=false;pReply()},620);
+ setTimeout(function(){pG.move(M.moves[pPly]);SND.wood();pPly++;pb.arrows([]);pb.last([w.from,w.to]);pb.set(pG,{from:w.from,to:w.to,ms:220});pBusy=false;pReply()},620);
 }
 $('pTabs').onclick=function(e){var b=e.target.closest('button');if(b)pSetMode(b.dataset.mode)};
 $('pPhaseBar').onclick=function(e){var b=e.target.closest('button');if(b)pSetPhase(b.dataset.ph)};
@@ -2238,7 +2286,7 @@ var ab3d=makeBoard($('aBoard3d'),{pieceDir:'piezas/3d/',onMove:function(from,to)
  aStopAuto();
  var g=aPosAt(aPly),mv=tryMove(g,from,to);if(!mv)return;
  if(aPly<LUCENA_SEQ.length&&mv.san===LUCENA_SEQ[aPly]){aExtra=null;aGoTo(aPly+1,true);return}
- g.move(mv.san);ab3d.last([mv.from,mv.to]);ab3d.set(g,{from:mv.from,to:mv.to,ms:210});ab3d.live(true);
+ g.move(mv.san);SND.wood(true);ab3d.last([mv.from,mv.to]);ab3d.set(g,{from:mv.from,to:mv.to,ms:210});ab3d.live(true);
  aExtra=['Variante libre · '+sanEs(mv.san),'Probaste '+sanEs(mv.san)+' fuera de la línea principal. Pulsa Siguiente o ◀ para volver al estudio.'];
  aRenderFeed();
 }});
@@ -2258,6 +2306,7 @@ function aGoTo(n,animate){
  var prev=aPly;aPly=Math.max(0,Math.min(LUCENA_SEQ.length,n));aExtra=null;
  var g=aPosAt(aPly),hist=g.history({verbose:true}),last=hist.length?hist[hist.length-1]:null;
  var anim=(animate&&aPly===prev+1&&last)?{from:last.from,to:last.to,ms:250}:null;
+ if(animate&&aPly!==prev)SND.wood(true);
  ab3d.last(last?[last.from,last.to]:[]);ab3d.set(g,anim);ab3d.live(true);
  $('aNoteStep').textContent=(aPly===0?'Inicio · ':'Jugada '+aPly+' · ')+aPly+' / '+LUCENA_SEQ.length;
  $('aPrev').disabled=aPly===0;$('aStep').disabled=aPly>=LUCENA_SEQ.length;
@@ -2377,7 +2426,7 @@ function sdMove(from,to,dragged){
  if(sdBusy||sdPly>=OPERA.length)return;
  var mv=tryMove(sdG,from,to);if(!mv)return;
  var want=OPERA[sdPly],n=sdG.moveNumber(),hit=mv.san===want;
- sdTot++;if(hit){sdHit++;sdStreak++;sdSlashFx(sdStreak>=3)}else{sdStreak=0}
+ sdTot++;if(hit){sdHit++;sdStreak++;sdSlashFx(sdStreak>=3);SND.wood();SND.ok()}else{sdStreak=0;SND.wood();SND.ko()}
  var w=sdG.move(want);sdPly++;
  sdHist.push({n:n,w:want,b:'',ok:hit});
  sdb.last([w.from,w.to]);sdb.mark(hit?(function(){var o={};o[w.to]='ok';return o})():{});
@@ -2386,12 +2435,12 @@ function sdMove(from,to,dragged){
  $('sdStatus').textContent=hit?('¡Como Morphy! '+sanEs(want)+'.'):('Morphy jugó '+sanEs(want)+' (tú: '+sanEs(mv.san)+').');
  sdUpdate();
  if(sdPly>=OPERA.length){
-  sdb.live(false);sdSlashFx(true);$('sdStatus').className='status ok';
+  sdb.live(false);sdSlashFx(true);SND.fanfare();$('sdStatus').className='status ok';
   $('sdStatus').textContent='Jaque mate (17. Td8#). Sincronía final: '+sdHit+' de '+sdTot+'.';return;
  }
  sdBusy=true;sdb.live(false);
  setTimeout(function(){
-  var r=sdG.move(OPERA[sdPly]);sdPly++;sdHist[sdHist.length-1].b=r.san;
+  var r=sdG.move(OPERA[sdPly]);SND.wood();sdPly++;sdHist[sdHist.length-1].b=r.san;
   sdb.mark({});sdb.last([r.from,r.to]);sdb.set(sdG,{from:r.from,to:r.to,ms:220});
   sdBusy=false;sdb.live(true);sdUpdate();
   $('sdStatus').className='status';$('sdStatus').textContent='Negras responden '+sanEs(r.san)+'. ¿Qué jugó Morphy?';
@@ -2402,6 +2451,7 @@ document.querySelectorAll('#sdSelect .fcard').forEach(function(c){
  c.addEventListener('mouseenter',function(){if(c.dataset.bg)$('sdBg').style.backgroundImage='url('+c.dataset.bg+')'});
 });
 function sdOpenMatch(){
+ SND.clash();
  $('sdSelect').style.display='none';$('sdClash').classList.add('on');
  $('sdBack').style.display='';$('sdReset').style.display='';$('sdBar').textContent='Solitario · Paul Morphy (París, 1858)';
  sdReset();
@@ -2455,16 +2505,17 @@ function lCompile(){
 function lMove(from,to,dragged){
  var mv=tryMove(lG,from,to);if(!mv)return;
  if(mv.san===lTarget){
-  lG.move(mv.san);lb.last([mv.from,mv.to]);var mk={};mk[mv.to]='ok';lb.mark(mk);
+  lG.move(mv.san);SND.wood();SND.ok();lb.last([mv.from,mv.to]);var mk={};mk[mv.to]='ok';lb.mark(mk);
   lb.set(lG,dragged?null:{from:mv.from,to:mv.to,ms:180});lb.live(false);
   $('lStatus').className='status ok';$('lStatus').textContent='¡Correcto! '+sanEs(mv.san)+' libera la columna b para coronar.';
  }else{
+  SND.ko();
   $('lStatus').className='status fail';$('lStatus').textContent=sanEs(mv.san)+' no avanza: prueba otra casilla para el rey.';
  }
 }
 $('lSrc').addEventListener('input',lCompile);
-$('lErrBtn').onclick=function(){$('lSrc').value=$('lSrc').value.replace('2. Td4','2. Td9');$('lErrBtn').style.display='none';$('lFixBtn').style.display='';lCompile()};
-$('lFixBtn').onclick=function(){$('lSrc').value=L_GOOD;$('lFixBtn').style.display='none';$('lErrBtn').style.display='';lCompile()};
+$('lErrBtn').onclick=function(){SND.ko();$('lSrc').value=$('lSrc').value.replace('2. Td4','2. Td9');$('lErrBtn').style.display='none';$('lFixBtn').style.display='';lCompile()};
+$('lFixBtn').onclick=function(){SND.ok();$('lSrc').value=L_GOOD;$('lFixBtn').style.display='none';$('lErrBtn').style.display='';lCompile()};
 $('lHint').onclick=function(){lb.arrows([['b8','c7','#FDA200']]);setTimeout(function(){lb.arrows([])},1000)};
 $('lReset').onclick=lCompile;
 $('lTabs').onclick=function(e){
@@ -2474,7 +2525,7 @@ $('lTabs').onclick=function(e){
  $('lClub').classList.toggle('on',b.dataset.lp==='club');
 };
 $('cGive').onclick=function(){
- $('cGrp').querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('got')},i*100)});
+ $('cGrp').querySelectorAll('span').forEach(function(s,i){setTimeout(function(){s.classList.add('got');SND.card()},i*100)});
  $('cGive').textContent='Repartido al grupo ✓';
 };
 lCompile();
@@ -2488,7 +2539,7 @@ function drawV(){
  $('vS').classList.toggle('on',max>0&&V.S===max);
  $('vN').classList.toggle('on',max>0&&V.N===max);
 }
-$('vP').onclick=function(){V.P++;drawV()};$('vS').onclick=function(){V.S++;drawV()};$('vN').onclick=function(){V.N++;drawV()};$('vReset').onclick=function(){V.P=V.S=V.N=0;drawV()};
+$('vP').onclick=function(){V.P++;SND.card();drawV()};$('vS').onclick=function(){V.S++;SND.card();drawV()};$('vN').onclick=function(){V.N++;SND.card();drawV()};$('vReset').onclick=function(){V.P=V.S=V.N=0;drawV()};
 
 var k=ESC.findIndex(function(e){return '#'+e.id===location.hash});
 show(k<0?0:k);
