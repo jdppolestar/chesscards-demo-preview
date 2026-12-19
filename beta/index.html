@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Partita · Pre-beta y presentación (Academia Chamberí)</title>
-<meta name="description" content="Mira la presentación completa de Partita en Academia Chamberí y apúntate a la pre-beta gratuita y open source.">
+<title>Partita · Pre-beta abierta</title>
+<meta name="description" content="Tu entrenador, tu biblioteca y tu diario de ajedrecista. Mira la presentación de Partita y apúntate a la pre-beta gratuita y open source.">
 <meta name="theme-color" content="#EEEDE3">
 <!--
   REDIRECCIÓN A LA WEB FINAL:
@@ -23,110 +23,140 @@
  --hoy:#FDA200;--ok:#4BC292;--ko:#FF4B42;--azul:#009DFF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--papel);color:var(--tinta2);font-family:Plex,"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body{display:flex;justify-content:center;padding:28px 20px 48px}
-.wrap{width:100%;max-width:1120px;min-width:0;display:flex;flex-direction:column;gap:24px}
+html,body{
+ margin:0;min-height:100%;background:var(--papel);color:var(--tinta2);
+ font-family:Plex,"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;overflow-x:clip
+}
+body{
+ min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:28px 20px 32px
+}
 
-.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0 2px}
-.brand-l{display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:11px;background:var(--tinta2);color:var(--papel);padding:6px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;flex:none;box-shadow:3px 3px 0 rgba(37,34,39,.18)}
-.logo svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;--hole:var(--tinta2)}
-.brand-txt b{display:block;font-size:17px;letter-spacing:-.015em;line-height:1.15}
-.brand-txt span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grafito)}
-.brand-tag{font-size:12.5px;font-weight:700;color:var(--tinta2);background:var(--carta);border:2.5px solid var(--tinta2);border-radius:99px;padding:6px 14px;box-shadow:3px 3px 0 rgba(37,34,39,.15)}
+.wrap{
+ width:100%;max-width:760px;min-width:0;
+ display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center
+}
 
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,430px);gap:28px;align-items:start}
-.grid>*{min-width:0}
+/* Branding: 6 palos en fila + Partita */
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.suits{display:flex;align-items:center;justify-content:center;gap:10px}
+.suits span{
+ width:44px;height:44px;border-radius:11px;
+ background:var(--tinta);color:var(--papel);
+ display:grid;place-items:center;
+ box-shadow:3px 3px 0 rgba(37,34,39,.16)
+}
+.suits svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;--hole:var(--tinta)}
+.hero h1{margin:2px 0 0;font-size:clamp(32px,4.4vw,44px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.hero p{margin:0;font-size:clamp(15px,2vw,19px);line-height:1.35;color:var(--grafito);font-weight:500;max-width:44ch}
 
-.hero{display:flex;flex-direction:column;gap:18px}
-.hero-copy{display:flex;flex-direction:column;gap:10px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grafito)}
-.hero-copy h1{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em}
-.hero-copy p{margin:0;font-size:16.5px;line-height:1.48;color:var(--grafito);max-width:60ch}
-
+/* Vídeo 16:9 limpio sin barras extra */
 .video-card{
- background:#18161A;border:3px solid var(--tinta2);border-radius:20px;
+ width:100%;background:#18161A;
+ border:3px solid var(--tinta2);border-radius:18px;
  box-shadow:7px 7px 0 var(--tinta2);overflow:hidden
 }
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#18161A}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.video-bar{
- background:var(--carta);border-top:2.5px solid var(--tinta2);
- padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
- font-size:13.5px;font-weight:600;color:var(--grafito)
+
+/* Caja pre-beta ultra-limpia */
+.signup{
+ width:100%;background:var(--carta);
+ border:3px solid var(--tinta2);border-radius:18px;
+ box-shadow:6px 6px 0 var(--tinta2);padding:16px 18px;
+ text-align:left
 }
-.video-bar b{color:var(--tinta2)}
-.video-bar a{color:var(--tinta2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chip{
- background:var(--hoja);border:2.5px solid var(--tinta);border-radius:14px;
- padding:12px 14px;box-shadow:4px 4px 0 rgba(37,34,39,.12);
- display:flex;flex-direction:column;gap:3px
-}
-.chip b{font-size:14px;color:var(--tinta2)}
-.chip span{font-size:12.5px;line-height:1.35;color:var(--grafito)}
-
-.card{background:var(--carta);border:3px solid var(--tinta2);border-radius:20px;box-shadow:7px 7px 0 var(--tinta2);padding:24px 22px;display:flex;flex-direction:column;gap:18px;position:sticky;top:24px}
-.head h2{margin:0;font-size:26px;line-height:1.12;letter-spacing:-.025em}
-.head p{margin:7px 0 0;font-size:15px;line-height:1.45;color:var(--grafito)}
-
-form{display:flex;flex-direction:column;gap:15px}
-.field{display:flex;flex-direction:column;gap:6px}
-.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;color:var(--tinta2)}
-.lbl em{font-style:normal;font-size:12px;font-weight:600;color:var(--grafito)}
-.lbl em.req{color:#B36B00;background:#FFF4DC;padding:2px 8px;border-radius:99px}
+.inline-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 
 input[type="email"],input[type="text"],textarea{
  width:100%;border:2.5px solid var(--tinta);border-radius:12px;background:var(--hoja);
- padding:12px 14px;font-family:inherit;font-size:15.5px;font-weight:500;line-height:1.35;color:var(--tinta2);outline:none;transition:border-color .15s,background .15s
+ padding:12px 14px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;
+ color:var(--tinta2);outline:none;transition:border-color .15s,background .15s
 }
 input:focus,textarea:focus{border-color:var(--azul);background:#fff}
 input.mal{border-color:var(--ko);background:#FFF5F5}
-textarea{resize:vertical;min-height:84px}
-
-.pills{display:flex;flex-wrap:wrap;gap:7px}
-.pill{
- appearance:none;border:2.5px solid var(--sec);background:var(--hoja);color:var(--tinta);
- border-radius:99px;padding:8px 13px;font:700 13.5px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s
-}
-.pill:active{transform:scale(.97)}
-.pill.on{background:#FFF4DC;border-color:var(--hoy);color:var(--tinta2);box-shadow:2px 2px 0 var(--tinta2)}
+textarea{resize:vertical;min-height:74px}
 
 .btn{
- appearance:none;width:100%;border:3px solid var(--tinta2);border-radius:14px;
- background:var(--hoy);color:var(--tinta2);padding:14px 18px;
- font:700 16.5px/1.1 inherit;cursor:pointer;box-shadow:4px 4px 0 var(--tinta2);
+ appearance:none;border:3px solid var(--tinta2);border-radius:12px;
+ background:var(--hoy);color:var(--tinta2);padding:12px 22px;white-space:nowrap;
+ font:700 16px/1.15 inherit;cursor:pointer;box-shadow:4px 4px 0 var(--tinta2);
  transition:transform .1s,opacity .15s
 }
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta2)}
 .btn:disabled{opacity:.65;cursor:default}
+.btn.sec{background:var(--hoja);font-size:15px;padding:11px 18px}
 
-.msg{font-size:13.5px;font-weight:600;color:var(--grafito);margin:0;min-height:18px}
-.msg.err{color:var(--ko)}
-
-.done{display:none;flex-direction:column;gap:14px;text-align:left}
-.done.show{display:flex}
-.done-badge{align-self:flex-start;background:var(--ok);color:var(--tinta2);border:2.5px solid var(--tinta2);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
-.done h2{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
-.done p{margin:0;font-size:15px;line-height:1.45;color:var(--grafito)}
-.sum{background:var(--hoja);border:2px solid var(--sec);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--tinta2)}
-.sum b{color:var(--grafito);font-weight:600}
-.link-btn{align-self:flex-start;background:none;border:0;padding:4px 0;font:700 14px inherit;color:var(--tinta);text-decoration:underline;cursor:pointer}
-
-.foot{
- background:var(--tinta2);color:var(--papel);border-radius:14px;
- padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
- font-size:13.5px;font-weight:600
+.hint{
+ margin:10px 0 0;font-size:13px;font-weight:600;color:var(--grafito);
+ text-align:center;line-height:1.35
 }
-.foot em{font-style:normal;color:var(--hoy);font-weight:700}
+.hint.err{color:var(--ko)}
 
-@media (max-width: 920px){
- body{padding:20px 14px 36px}
- .wrap{max-width:560px;gap:18px}
- .grid{grid-template-columns:1fr;gap:22px}
- .card{position:static}
- .chips{grid-template-columns:1fr}
+/* Paso 2: confirmación inmediata + detalles opcionales */
+.step2{display:none;flex-direction:column;gap:14px}
+.step2.show{display:flex}
+.done-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.done-badge{
+ display:inline-flex;align-items:center;gap:6px;
+ background:var(--ok);color:var(--tinta2);
+ border:2.5px solid var(--tinta2);border-radius:99px;
+ padding:4px 12px;font-size:13px;font-weight:700
+}
+.done-mail{font-size:14px;font-weight:600;color:var(--tinta2);margin:0}
+.done-mail span{color:var(--grafito);font-weight:500}
+
+.opt-wrap{
+ border-top:2px solid var(--sec);padding-top:14px;
+ display:flex;flex-direction:column;gap:12px
+}
+.opt-title{margin:0;font-size:14.5px;font-weight:700;color:var(--tinta2)}
+.opt-title em{font-style:normal;font-weight:500;color:var(--grafito)}
+.field{display:flex;flex-direction:column;gap:5px}
+.lbl{font-size:13px;font-weight:700;color:var(--grafito)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+ appearance:none;border:2px solid var(--sec);background:var(--hoja);color:var(--tinta);
+ border-radius:99px;padding:7px 12px;font:700 13px/1 inherit;cursor:pointer;
+ transition:background .15s,border-color .15s,color .15s,transform .1s
+}
+.pill:active{transform:scale(.97)}
+.pill.on{background:#FFF4DC;border-color:var(--hoy);color:var(--tinta2);box-shadow:2px 2px 0 var(--tinta2)}
+.opt-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.link-btn{
+ background:none;border:0;padding:4px 0;font:700 13.5px inherit;
+ color:var(--grafito);text-decoration:underline;cursor:pointer
+}
+.opt-saved{
+ display:none;background:var(--hoja);border:2px solid var(--ok);border-radius:12px;
+ padding:12px 14px;font-size:14px;font-weight:600;color:var(--tinta2)
+}
+.opt-saved.show{display:block}
+
+/* Pie minimalista */
+.foot{
+ font-size:12.5px;font-weight:600;color:var(--grafito);
+ display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap
+}
+.foot a{color:var(--tinta2);text-decoration:underline;text-underline-offset:2px}
+.foot i{font-style:normal;opacity:.45}
+
+@media (max-width: 600px){
+ body{justify-content:flex-start;padding:16px 14px 28px}
+ .wrap{gap:13px}
+ .hero{gap:7px}
+ .suits{gap:7px}
+ .suits span{width:36px;height:36px;border-radius:9px;box-shadow:2px 2px 0 rgba(37,34,39,.16)}
+ .suits svg{width:20px;height:20px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:14.5px;line-height:1.32}
+ .video-card{border-radius:14px;box-shadow:5px 5px 0 var(--tinta2)}
+ .signup{border-radius:14px;box-shadow:5px 5px 0 var(--tinta2);padding:13px}
+ .inline-form{grid-template-columns:1fr;gap:9px}
+ input[type="email"]{padding:11px 13px}
+ .btn{width:100%;padding:12px 16px}
+ .hint{margin-top:8px;font-size:12px}
 }
 </style>
 </head>
@@ -141,81 +171,57 @@ textarea{resize:vertical;min-height:84px}
 </svg>
 
 <main class="wrap">
- <header class="brand">
-  <div class="brand-l">
-   <div class="logo" aria-hidden="true">
-    <svg><use href="#aperturas"/></svg><svg><use href="#tactica"/></svg><svg><use href="#calculo"/></svg>
-    <svg><use href="#finales"/></svg><svg><use href="#modelo"/></svg><svg><use href="#analisis"/></svg>
-   </div>
-   <div class="brand-txt">
-    <span>Academia Chamberí</span>
-    <b>Partita · Pre-beta abierta</b>
-   </div>
+ <header class="hero">
+  <div class="suits" aria-hidden="true">
+   <span title="Aperturas"><svg><use href="#aperturas"/></svg></span>
+   <span title="Táctica"><svg><use href="#tactica"/></svg></span>
+   <span title="Cálculo"><svg><use href="#calculo"/></svg></span>
+   <span title="Finales"><svg><use href="#finales"/></svg></span>
+   <span title="Partidas modelo"><svg><use href="#modelo"/></svg></span>
+   <span title="Análisis"><svg><use href="#analisis"/></svg></span>
   </div>
-  <span class="brand-tag">Gratis · Open source</span>
+  <h1>Partita</h1>
+  <p>Tu entrenador, tu biblioteca y tu diario de ajedrecista.</p>
  </header>
 
- <div class="grid">
-  <section class="hero" aria-label="Presentación de Partita">
-   <div class="hero-copy">
-    <span class="kicker">Presentación completa · 13 min</span>
-    <h1>Tu entrenador, tu biblioteca y tu diario de ajedrecista.</h1>
-    <p>Partita une tus partidas, planillas, libros y repertorios en una sola mesa y arma tu plan semanal a partir de tus propios fallos.</p>
-   </div>
+ <section class="video-card" aria-label="Presentación de Partita">
+  <div class="video-frame">
+   <iframe
+    src="https://www.youtube-nocookie.com/embed/ucxN-NFEftM?rel=0&modestbranding=1"
+    title="Partita · Presentación en Academia Chamberí"
+    loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+   </iframe>
+  </div>
+ </section>
 
-   <div class="video-card">
-    <div class="video-frame">
-     <iframe
-      src="https://www.youtube-nocookie.com/embed/ucxN-NFEftM?rel=0&modestbranding=1"
-      title="Partita · Presentación en Academia Chamberí"
-      loading="eager"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-     </iframe>
-    </div>
-    <div class="video-bar">
-     <span><b>Presentación en Academia Chamberí</b> · Enlace oculto</span>
-     <a href="https://youtu.be/ucxN-NFEftM" target="_blank" rel="noopener">Abrir en YouTube ↗</a>
-    </div>
-   </div>
+ <section class="signup" aria-label="Apúntate a la pre-beta">
+  <div id="step1">
+   <form class="inline-form" id="betaForm" novalidate>
+    <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" aria-label="Correo electrónico" placeholder="tu@correo.com" required>
+    <button class="btn" id="submitBtn" type="submit">Entrar en la pre-beta</button>
+   </form>
+   <p class="hint" id="fMsg">Pre-beta abierta · Gratis, para siempre y open source.</p>
+  </div>
 
-   <div class="chips">
-    <div class="chip">
-     <b>Una sola baraja</b>
-     <span>Lichess, planillas del club, libros y repertorios ordenados en 6 palos.</span>
-    </div>
-    <div class="chip">
-     <b>Entreno con sentido</b>
-     <span>Táctica, aperturas, finales con tablero electrónico y Ajedrez Solitario.</span>
-    </div>
-    <div class="chip">
-     <b>Formato abierto</b>
-     <span>Cursos en Markdown para ti y tu club. Sin cuotas por libro.</span>
-    </div>
+  <div class="step2" id="step2">
+   <div class="done-top">
+    <span class="done-badge">✓ ¡Apuntado!</span>
+    <button type="button" class="link-btn" id="resetBtn">Apuntar otro correo</button>
    </div>
-  </section>
+   <p class="done-mail">Te enviaremos tu invitación a <b id="savedEmail"></b> <span>cuando abramos los primeros accesos.</span></p>
 
-  <section class="card" aria-label="Formulario de pre-beta">
-   <div class="head" id="headBox">
-    <h2>Entra antes que nadie</h2>
-    <p>Déjanos tu correo para mandarte tu código de invitación en cuanto abramos la pre-beta.</p>
-   </div>
-
-   <form id="betaForm" novalidate>
+   <form class="opt-wrap" id="optForm" novalidate>
+    <p class="opt-title">¿Quieres contarnos un poco más? <em>(opcional)</em></p>
     <div class="field">
-     <label class="lbl" for="fEmail"><span>Correo electrónico</span><em class="req">Obligatorio</em></label>
-     <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required>
-    </div>
-
-    <div class="field">
-     <label class="lbl" for="fNombre"><span>Nombre</span><em>Opcional</em></label>
+     <label class="lbl" for="fNombre">Nombre</label>
      <input id="fNombre" name="nombre" type="text" autocomplete="name" placeholder="Cómo quieres que te llamemos">
     </div>
-
     <div class="field">
-     <span class="lbl"><span>Nivel de experiencia</span><em>Opcional</em></span>
-     <div class="pills" id="nivelPills" role="group" aria-label="Nivel de experiencia">
+     <span class="lbl">Nivel aproximado</span>
+     <div class="pills" id="nivelPills" role="group" aria-label="Nivel aproximado">
       <button type="button" class="pill" data-v="Empezando">Empezando</button>
       <button type="button" class="pill" data-v="< 1400">&lt; 1400</button>
       <button type="button" class="pill" data-v="1400 – 1800">1400 – 1800</button>
@@ -223,29 +229,25 @@ textarea{resize:vertical;min-height:84px}
       <button type="button" class="pill" data-v="+2100 / Monitor">+2100 / Monitor</button>
      </div>
     </div>
-
     <div class="field">
-     <label class="lbl" for="fIdea"><span>¿Qué te gustaría ver en la app?</span><em>Opcional</em></label>
-     <textarea id="fIdea" name="idea" placeholder="Ej.: importar mis partidas del club, entrenar finales con tablero electrónico, repertorios..."></textarea>
+     <label class="lbl" for="fIdea">¿Qué te gustaría ver en Partita?</label>
+     <textarea id="fIdea" name="idea" placeholder="Ej.: importar mis partidas del club, finales con tablero electrónico, repertorios..."></textarea>
     </div>
-
-    <button class="btn" id="submitBtn" type="submit">Quiero entrar en la pre-beta</button>
-    <p class="msg" id="fMsg">Solo usaremos tu correo para enviarte tu invitación.</p>
+    <div class="opt-actions">
+     <button class="btn sec" id="optBtn" type="submit">Guardar detalles</button>
+    </div>
    </form>
 
-   <div class="done" id="doneBox">
-    <span class="done-badge">✓ Apuntado</span>
-    <h2>¡Gracias! Ya estás en la lista de la pre-beta.</h2>
-    <p>Te escribiremos en cuanto abramos los primeros códigos de acceso para socios.</p>
-    <div class="sum" id="doneSum"></div>
-    <button type="button" class="link-btn" id="resetBtn">Apuntar a otra persona</button>
-   </div>
-  </section>
- </div>
+   <div class="opt-saved" id="optSaved">✓ ¡Gracias! Hemos guardado tus detalles junto a tu invitación.</div>
+  </div>
+ </section>
 
  <footer class="foot">
-  <span>Tu material es siempre tuyo. Sin spam ni cesión de datos.</span>
-  <span>Gratis. Para siempre. <em>Open source.</em></span>
+  <span>Academia Chamberí</span>
+  <i>·</i>
+  <span>Sin spam ni cesión de datos</span>
+  <i>·</i>
+  <a href="https://youtu.be/ucxN-NFEftM" target="_blank" rel="noopener">Ver en YouTube ↗</a>
  </footer>
 </main>
 
@@ -253,16 +255,48 @@ textarea{resize:vertical;min-height:84px}
 (function(){
  'use strict';
  var DESTINO = 'https://script.google.com/macros/s/AKfycbxOKpscryAqwtPlBXrOKfAhBoubrKPRNu9rLAhUyTh6LeC4YjhhJ5pJ_nDEQD_eB6kEyw/exec';
+ var step1 = document.getElementById('step1');
+ var step2 = document.getElementById('step2');
  var form = document.getElementById('betaForm');
- var headBox = document.getElementById('headBox');
- var doneBox = document.getElementById('doneBox');
- var doneSum = document.getElementById('doneSum');
+ var optForm = document.getElementById('optForm');
+ var optSaved = document.getElementById('optSaved');
  var fEmail = document.getElementById('fEmail');
  var fNombre = document.getElementById('fNombre');
  var fIdea = document.getElementById('fIdea');
  var fMsg = document.getElementById('fMsg');
  var submitBtn = document.getElementById('submitBtn');
+ var optBtn = document.getElementById('optBtn');
+ var savedEmail = document.getElementById('savedEmail');
+ var currentEmail = '';
  var nivel = '';
+
+ function sendPayload(email, nombre, niv, idea, tag, onDone){
+  var partes = [tag];
+  if(nombre) partes.push('Nombre: ' + nombre);
+  if(niv) partes.push('Nivel: ' + niv);
+  if(idea) partes.push('Idea: ' + idea);
+
+  try{
+   var saved = JSON.parse(localStorage.getItem('chc_prebeta_qr') || '[]');
+   saved.push({ email: email, nombre: nombre, nivel: niv, idea: idea, tag: tag, ts: new Date().toISOString() });
+   localStorage.setItem('chc_prebeta_qr', JSON.stringify(saved));
+  }catch(err){}
+
+  var fd = new URLSearchParams();
+  fd.append('email', email);
+  fd.append('nombre', nombre);
+  fd.append('nivel', niv);
+  fd.append('idea', idea);
+  fd.append('origen', partes.join(' | '));
+
+  if(navigator.onLine){
+   fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: fd })
+    .catch(function(){})
+    .finally(onDone);
+  }else{
+   onDone();
+  }
+ }
 
  document.getElementById('nivelPills').addEventListener('click', function(e){
   var b = e.target.closest('.pill');
@@ -274,73 +308,64 @@ textarea{resize:vertical;min-height:84px}
 
  fEmail.addEventListener('input', function(){
   fEmail.classList.remove('mal');
-  if(fMsg.classList.contains('err')){ fMsg.className = 'msg'; fMsg.textContent = 'Solo usaremos tu correo para enviarte tu invitación.'; }
+  if(fMsg.classList.contains('err')){
+   fMsg.className = 'hint';
+   fMsg.textContent = 'Pre-beta abierta · Gratis, para siempre y open source.';
+  }
  });
-
- function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
  form.addEventListener('submit', function(e){
   e.preventDefault();
   var email = fEmail.value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
    fEmail.classList.add('mal');
-   fMsg.className = 'msg err';
+   fMsg.className = 'hint err';
    fMsg.textContent = 'Escribe un correo válido para que podamos avisarte.';
    fEmail.focus();
    return;
   }
-  var nombre = fNombre.value.trim();
-  var idea = fIdea.value.trim();
-  var partes = ['chamberi-qr'];
-  if(nombre) partes.push('Nombre: ' + nombre);
-  if(nivel) partes.push('Nivel: ' + nivel);
-  if(idea) partes.push('Idea: ' + idea);
-
+  currentEmail = email;
   submitBtn.disabled = true;
   submitBtn.textContent = 'Enviando…';
 
-  try{
-   var saved = JSON.parse(localStorage.getItem('chc_prebeta_qr') || '[]');
-   saved.push({ email: email, nombre: nombre, nivel: nivel, idea: idea, ts: new Date().toISOString() });
-   localStorage.setItem('chc_prebeta_qr', JSON.stringify(saved));
-  }catch(err){}
-
-  var fd = new URLSearchParams();
-  fd.append('email', email);
-  fd.append('nombre', nombre);
-  fd.append('nivel', nivel);
-  fd.append('idea', idea);
-  fd.append('origen', partes.join(' | '));
-
-  var finish = function(){
-   var rows = ['<div><b>Correo:</b> ' + esc(email) + '</div>'];
-   if(nombre) rows.push('<div><b>Nombre:</b> ' + esc(nombre) + '</div>');
-   if(nivel) rows.push('<div><b>Nivel:</b> ' + esc(nivel) + '</div>');
-   if(idea) rows.push('<div><b>Idea:</b> ' + esc(idea) + '</div>');
-   doneSum.innerHTML = rows.join('');
-   form.style.display = 'none';
-   headBox.style.display = 'none';
-   doneBox.classList.add('show');
+  sendPayload(email, '', '', '', 'chamberi-beta', function(){
+   savedEmail.textContent = email;
+   step1.style.display = 'none';
+   optForm.style.display = '';
+   optSaved.classList.remove('show');
+   step2.classList.add('show');
    submitBtn.disabled = false;
-   submitBtn.textContent = 'Quiero entrar en la pre-beta';
-  };
+   submitBtn.textContent = 'Entrar en la pre-beta';
+  });
+ });
 
-  if(navigator.onLine){
-   fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: fd })
-    .catch(function(){})
-    .finally(finish);
-  }else{
-   finish();
+ optForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var nombre = fNombre.value.trim();
+  var idea = fIdea.value.trim();
+  if(!nombre && !nivel && !idea){
+   optForm.style.display = 'none';
+   optSaved.classList.add('show');
+   return;
   }
+  optBtn.disabled = true;
+  optBtn.textContent = 'Guardando…';
+  sendPayload(currentEmail, nombre, nivel, idea, 'chamberi-beta-detalles', function(){
+   optForm.style.display = 'none';
+   optSaved.classList.add('show');
+   optBtn.disabled = false;
+   optBtn.textContent = 'Guardar detalles';
+  });
  });
 
  document.getElementById('resetBtn').addEventListener('click', function(){
   form.reset();
+  optForm.reset();
+  currentEmail = '';
   nivel = '';
   document.querySelectorAll('#nivelPills .pill').forEach(function(x){ x.classList.remove('on'); });
-  doneBox.classList.remove('show');
-  form.style.display = '';
-  headBox.style.display = '';
+  step2.classList.remove('show');
+  step1.style.display = '';
   fEmail.focus();
  });
 })();
